@@ -1,0 +1,19 @@
+{
+  "type": "FeatureCollection",
+  "name": "頭份市範圍",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "苗栗縣頭份市（概略範圍）",
+        "note": "此為概略矩形範圍，可替換為內政部國土測繪中心公告之鄉鎮市區界線 GeoJSON（WGS84）。"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [120.845, 24.625], [120.975, 24.625], [120.975, 24.725], [120.845, 24.725], [120.845, 24.625]
+        ]]
+      }
+    }
+  ]
+}

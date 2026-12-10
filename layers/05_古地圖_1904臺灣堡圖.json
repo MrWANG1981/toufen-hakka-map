@@ -1,0 +1,12 @@
+{
+  "name": "古地圖：1904 日治臺灣堡圖",
+  "type": "raster",
+  "group": "overlay",
+  "visible": false,
+  "opacity": 0.75,
+  "description": "日治時期二萬分之一臺灣堡圖（明治版，1904）。可調整透明度與現今地圖比對聚落、田園與水圳變遷。",
+  "tiles": ["https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM20K_1904-jpg-{z}-{x}-{y}"],
+  "tileSize": 256,
+  "maxzoom": 17,
+  "attribution": "古地圖 © 中央研究院人社中心 GIS 專題中心"
+}

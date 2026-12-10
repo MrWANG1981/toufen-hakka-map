@@ -1,0 +1,10 @@
+{
+  "name": "衛星照片",
+  "type": "raster",
+  "group": "base",
+  "description": "Esri World Imagery 全球衛星影像。",
+  "tiles": ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
+  "tileSize": 256,
+  "maxzoom": 19,
+  "attribution": "影像 © Esri, Maxar, Earthstar Geographics"
+}

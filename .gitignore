@@ -1,0 +1,33 @@
+# ===== 不上傳到 GitHub 的檔案 =====
+
+# 本機備份、暫存
+data/legends.backup.json
+*.bak
+*.tmp
+*.log
+
+# 機密資料（帳號、密碼、金鑰、憑證）— 保險起見一律排除
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.p12
+*.crt
+*.cer
+id_rsa*
+id_ed25519*
+secret*
+secrets*
+credential*
+credentials*
+*password*
+*密碼*
+*帳號*
+
+# 作業系統與編輯器產生的檔案
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

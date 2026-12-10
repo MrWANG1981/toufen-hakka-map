@@ -1,0 +1,10 @@
+{
+  "name": "臺灣通用電子地圖",
+  "type": "raster",
+  "group": "base",
+  "description": "內政部國土測繪中心 臺灣通用電子地圖（中文地名標示完整）。",
+  "tiles": ["https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}"],
+  "tileSize": 256,
+  "maxzoom": 19,
+  "attribution": "© 內政部國土測繪中心"
+}

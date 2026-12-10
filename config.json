@@ -1,0 +1,11 @@
+{
+  "title": "頭份客家文化生活地圖",
+  "subtitle": "苗栗縣頭份市 · 電子地圖編輯器",
+  "center": [120.912, 24.684],
+  "zoom": 12.4,
+  "minZoom": 11,
+  "maxZoom": 19,
+  "maxBounds": [[120.79, 24.59], [121.03, 24.76]],
+  "boundaryFile": "data/boundary.geojson",
+  "restrictToBoundary": true
+}

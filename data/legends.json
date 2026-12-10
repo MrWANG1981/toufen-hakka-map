@@ -1,0 +1,25 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.9010715,
+          24.691428
+        ]
+      },
+      "properties": {
+        "id": "lg_mwn3pnz4qrps",
+        "name": "頭份愛心園地",
+        "category": "temple",
+        "description": "充滿愛的空間",
+        "photos": [],
+        "videos": [],
+        "updatedAt": "2026-11-19T05:20:03.232Z",
+        "createdAt": "2026-11-19T05:20:03.232Z"
+      }
+    }
+  ]
+}

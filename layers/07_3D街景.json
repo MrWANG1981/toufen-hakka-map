@@ -1,0 +1,11 @@
+{
+  "name": "3D 街景",
+  "type": "buildings3d",
+  "visible": false,
+  "streetView": true,
+  "description": "以 3D 立體建物呈現街區樣貌；開啟後點選地圖任一街道，即可在右下角檢視該處 360° 街景。",
+  "url": "https://tiles.openfreemap.org/planet",
+  "sourceLayer": "building",
+  "minzoom": 13,
+  "attribution": "建物 © OpenFreeMap © OpenMapTiles © OpenStreetMap；街景 © Google"
+}

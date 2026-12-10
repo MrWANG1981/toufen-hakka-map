@@ -1,0 +1,12 @@
+{
+  "name": "3D 地形",
+  "type": "terrain",
+  "visible": false,
+  "exaggeration": 1.5,
+  "description": "以數值高程模型(DEM)呈現頭份丘陵與河谷的立體地形，並加上山體陰影。按住滑鼠右鍵（或 Ctrl＋拖曳）可旋轉、傾斜視角。",
+  "tiles": ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],
+  "encoding": "terrarium",
+  "tileSize": 256,
+  "maxzoom": 15,
+  "attribution": "地形 © Mapzen / AWS Terrain Tiles"
+}

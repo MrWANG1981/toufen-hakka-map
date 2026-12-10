@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>頭份客家文化生活地圖</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">客</div>
+      <div>
+        <h1 id="appTitle">頭份客家文化生活地圖</h1>
+        <p id="appSubtitle">苗栗縣頭份市 · 電子地圖編輯器</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <button id="btnAdd" class="btn primary edit-only" title="在地圖上點選位置新增圖例">＋ 新增圖例</button>
+      <button id="btnNav" class="btn" title="路線規劃">🧭 導航</button>
+      <button id="btnHome" class="btn" title="回到頭份市全景">⌂ 回到頭份</button>
+      <button id="btnReloadLayers" class="btn edit-only" title="重新讀取 layers 資料夾">⟳ 重新載入圖層</button>
+      <div class="dropdown">
+        <button id="btnMore" class="btn">⋯ 資料</button>
+        <div id="menuMore" class="menu hidden">
+          <button id="btnExport">⬇ 匯出圖例（GeoJSON）</button>
+          <button id="btnImport" class="edit-only">⬆ 匯入圖例（GeoJSON）</button>
+          <button id="btnSaveAsLayer" class="edit-only">📁 將圖例存成圖層檔</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="banner" class="banner hidden"></div>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="tabs">
+        <button class="tab active" data-tab="layers">🗺️ 圖層</button>
+        <button class="tab" data-tab="legends">📍 圖例 <span id="legendCount" class="badge">0</span></button>
+        <button class="tab" data-tab="nav">🧭 導航</button>
+      </div>
+
+      <section id="tab-layers" class="tab-panel active">
+        <h3>底圖</h3>
+        <div id="baseList" class="layer-list"></div>
+        <h3>3D 圖層</h3>
+        <div id="d3List" class="layer-list"></div>
+        <h3>疊加圖層</h3>
+        <div id="overlayList" class="layer-list"></div>
+        <div id="layerErrors"></div>
+        <div class="hint">
+          📁 將 <code>.json</code> 或 <code>.geojson</code> 檔案放進 <code>layers</code> 資料夾，地圖會自動載入新圖層。格式說明請見 <code>layers/README.md</code>。
+        </div>
+      </section>
+
+      <section id="tab-legends" class="tab-panel">
+        <input id="legendSearch" type="search" placeholder="🔍 搜尋名稱或描述…">
+        <div id="catFilter" class="chips"></div>
+        <div id="legendList" class="legend-list"></div>
+      </section>
+
+      <section id="tab-nav" class="tab-panel">
+        <div class="nav-points">
+          <div class="nav-pt">
+            <span class="nav-dot start">起</span>
+            <div class="nav-label" id="navStartLabel">尚未設定起點</div>
+            <button class="btn small" data-pick="start">📍 點選</button>
+          </div>
+          <div class="nav-pt">
+            <span class="nav-dot end">終</span>
+            <div class="nav-label" id="navEndLabel">尚未設定終點</div>
+            <button class="btn small" data-pick="end">📍 點選</button>
+          </div>
+          <div class="nav-tools">
+            <button id="navMyLoc" class="btn small">◎ 我的位置當起點</button>
+            <button id="navSwap" class="btn small">⇅ 對調</button>
+            <button id="navClear" class="btn small">✕ 清除</button>
+          </div>
+        </div>
+        <div class="hint" style="margin-top:8px">💡 點「📍 點選」後在地圖上點位置；也可以在地圖上<b>按右鍵</b>，或在圖例詳細資訊點「設為起點／終點」。起點和終點標記都可以拖曳。</div>
+        <div id="navModes" class="nav-modes"></div>
+        <div id="navSummary" class="nav-summary"></div>
+        <div id="navSteps" class="nav-steps"></div>
+      </section>
+    </aside>
+
+    <div class="map-wrap">
+      <div id="map"></div>
+      <div id="addHint" class="add-hint hidden">📍 請點選地圖上的位置新增圖例（按 Esc 取消）</div>
+      <div id="pickHint" class="add-hint pick hidden"></div>
+      <div id="mapKey" class="map-key"></div>
+      <div id="statusBar" class="status-bar"></div>
+
+      <div id="streetView" class="street-view hidden">
+        <div class="sv-head">
+          <span>📷 街景 <small id="svCoord"></small></span>
+          <span>
+            <a id="svLink" href="#" target="_blank" rel="noopener">在 Google 地圖開啟</a>
+            <button id="svClose" class="icon-btn" title="關閉">✕</button>
+          </span>
+        </div>
+        <iframe id="svFrame" title="街景" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+
+    <aside id="detail" class="detail hidden"></aside>
+  </main>
+
+  <!-- 新增 / 編輯圖例表單 -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <h2 id="formTitle">新增圖例</h2>
+      <form id="legendForm" autocomplete="off">
+        <label>名稱 <span class="req">*</span>
+          <input name="name" required maxlength="80" placeholder="例如：○○伙房、○○宮">
+        </label>
+        <label>分類
+          <select name="category"></select>
+        </label>
+        <div class="row2">
+          <label>緯度 <input name="lat" type="number" step="any" required></label>
+          <label>經度 <input name="lng" type="number" step="any" required></label>
+        </div>
+        <label>文字描述
+          <textarea name="description" rows="5" placeholder="歷史沿革、文化特色、開放時間、交通方式…"></textarea>
+        </label>
+
+        <fieldset>
+          <legend>🖼️ 照片</legend>
+          <div id="photoList" class="media-list"></div>
+          <div class="media-add">
+            <label class="btn small">選擇照片檔…
+              <input type="file" id="photoFiles" accept="image/*" multiple hidden>
+            </label>
+            <input id="photoUrl" type="url" placeholder="或貼上圖片網址">
+            <button type="button" id="photoUrlAdd" class="btn small">加入</button>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>🎬 影片</legend>
+          <div id="videoList" class="media-list"></div>
+          <div class="media-add">
+            <label class="btn small">選擇影片檔…
+              <input type="file" id="videoFiles" accept="video/*" multiple hidden>
+            </label>
+            <input id="videoUrl" type="url" placeholder="或貼上 YouTube / 影片網址">
+            <button type="button" id="videoUrlAdd" class="btn small">加入</button>
+          </div>
+        </fieldset>
+
+        <div id="uploadStatus" class="upload-status"></div>
+        <div class="form-actions">
+          <button type="button" id="formCancel" class="btn">取消</button>
+          <button type="submit" class="btn primary">💾 儲存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox hidden"><img alt=""></div>
+  <div id="toast" class="toast"></div>
+  <input type="file" id="importFile" accept=".geojson,.json" hidden>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

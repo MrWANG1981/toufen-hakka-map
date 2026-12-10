@@ -1,0 +1,10 @@
+{
+  "name": "航拍照片（正射影像）",
+  "type": "raster",
+  "group": "base",
+  "description": "內政部國土測繪中心 正射影像圖（航空攝影），解析度高、更新頻繁。",
+  "tiles": ["https://wmts.nlsc.gov.tw/wmts/PHOTO2/default/GoogleMapsCompatible/{z}/{y}/{x}"],
+  "tileSize": 256,
+  "maxzoom": 19,
+  "attribution": "航照 © 內政部國土測繪中心"
+}
